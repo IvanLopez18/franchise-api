@@ -1,0 +1,38 @@
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: franchise-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: franchise_db
+      MYSQL_USER: franchise_user
+      MYSQL_PASSWORD: franchise123
+    ports:
+      - "3307:3306"
+    volumes:
+      - franchise_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: franchise-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/franchise_db
+      SPRING_DATASOURCE_USERNAME: franchise_user
+      SPRING_DATASOURCE_PASSWORD: franchise123
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  franchise_mysql_data:
