@@ -6,7 +6,7 @@ API REST desarrollada con **Java 21 y Spring Boot** para la administración de f
 
 - Java 21
 - Spring Boot 4.2.1
-- Gradle
+- Gradle 9.9.4
 - Spring Data JPA
 - Hibernate
 - MySQL 8.4
@@ -64,8 +64,14 @@ Branch    (1) ────── (*) Product
 Clonar el repositorio:
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/IvanLopez18/franchise-api.git
 cd franchise-api
+```
+
+Crear el archivo de variables de entorno:
+
+```bash
+copy .env.example .env
 ```
 
 Construir las imágenes e iniciar los servicios:
@@ -171,7 +177,28 @@ Todos los endpoints utilizan JSON para el intercambio de información.
 
 `GET /api/franchises/1/top-stock-products`
 
-La respuesta incluye el identificador y nombre de la sucursal, el producto y su cantidad de stock.
+Este endpoint devuelve el producto con mayor inventario de cada sucursal perteneciente a la franquicia consultada.
+
+Ejemplo de respuesta:
+
+```json
+[
+  {
+    "branchId": 1,
+    "branchName": "Sucursal Centro",
+    "productId": 2,
+    "productName": "Portatil Lenovo",
+    "stock": 40
+  },
+  {
+    "branchId": 2,
+    "branchName": "Sucursal Norte",
+    "productId": 3,
+    "productName": "Teclado Logitech",
+    "stock": 50
+  }
+]
+```
 
 ## Validaciones y manejo de errores
 
